@@ -1,4 +1,4 @@
-package com.lat4_2220027
+package com.YudhaBimaSakti_2220027
 
 import android.app.Application
 import com.facebook.react.PackageList

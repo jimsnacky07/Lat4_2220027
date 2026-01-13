@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "209236986880",
+    "project_id": "latihan-fcm-yudha2220027",
+    "storage_bucket": "latihan-fcm-yudha2220027.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:209236986880:android:8e3a1d460ccd21e9dd9ce5",
+        "android_client_info": {
+          "package_name": "com.YudhaBimaSakti_2220027"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgSmHzFHjSmSt9RADGgevav0V2pqYG0ps"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
