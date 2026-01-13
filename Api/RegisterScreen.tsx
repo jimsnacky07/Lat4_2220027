@@ -11,6 +11,8 @@ const RegisterScreen = ({ navigation }: { navigation: any }) => {
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
 
   // State untuk error
   const [errors, setErrors] = useState({
@@ -139,10 +141,19 @@ const RegisterScreen = ({ navigation }: { navigation: any }) => {
           leftIcon={
             <Icon name="lock-closed" size={24} color="white" />
           }
+          rightIcon={
+            <TouchableOpacity onPress={() => setIsPasswordVisible(!isPasswordVisible)}>
+              <Icon
+                name={isPasswordVisible ? 'eye-off' : 'eye'}
+                size={24}
+                color="white"
+              />
+            </TouchableOpacity>
+          }
           value={password}
           onChangeText={setPassword}
           inputStyle={styles.inputStyle}
-          secureTextEntry
+          secureTextEntry={!isPasswordVisible}
           containerStyle={styles.inputContainer}
         />
         {errors.password ? (
@@ -155,10 +166,19 @@ const RegisterScreen = ({ navigation }: { navigation: any }) => {
           leftIcon={
             <Icon name="lock-closed" size={24} color="white" />
           }
+          rightIcon={
+            <TouchableOpacity onPress={() => setIsConfirmPasswordVisible(!isConfirmPasswordVisible)}>
+              <Icon
+                name={isConfirmPasswordVisible ? 'eye-off' : 'eye'}
+                size={24}
+                color="white"
+              />
+            </TouchableOpacity>
+          }
           value={passwordConfirmation}
           onChangeText={setPasswordConfirmation}
           inputStyle={styles.inputStyle}
-          secureTextEntry
+          secureTextEntry={!isConfirmPasswordVisible}
           containerStyle={styles.inputContainer}
         />
         {errors.password_confirmation ? (

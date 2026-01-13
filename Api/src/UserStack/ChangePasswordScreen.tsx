@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Alert, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, Alert, ActivityIndicator, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { Input, Button, Text } from 'react-native-elements';
 import { ipAddress } from '../../IpPublic';
@@ -12,6 +12,8 @@ export default function ChangePasswordScreen({ navigation }: { navigation: any }
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -114,8 +116,17 @@ export default function ChangePasswordScreen({ navigation }: { navigation: any }
           placeholder="Password Baru"
           value={password}
           onChangeText={setPassword}
-          secureTextEntry
+          secureTextEntry={!isPasswordVisible}
           leftIcon={<Icon name="lock-closed" size={24} color="gray" />}
+          rightIcon={
+            <TouchableOpacity onPress={() => setIsPasswordVisible(!isPasswordVisible)}>
+              <Icon
+                name={isPasswordVisible ? 'eye-off' : 'eye'}
+                size={24}
+                color="gray"
+              />
+            </TouchableOpacity>
+          }
           containerStyle={styles.inputContainer}
         />
 
@@ -123,8 +134,17 @@ export default function ChangePasswordScreen({ navigation }: { navigation: any }
           placeholder="Konfirmasi Password"
           value={passwordConfirmation}
           onChangeText={setPasswordConfirmation}
-          secureTextEntry
+          secureTextEntry={!isConfirmPasswordVisible}
           leftIcon={<Icon name="lock-closed" size={24} color="gray" />}
+          rightIcon={
+            <TouchableOpacity onPress={() => setIsConfirmPasswordVisible(!isConfirmPasswordVisible)}>
+              <Icon
+                name={isConfirmPasswordVisible ? 'eye-off' : 'eye'}
+                size={24}
+                color="gray"
+              />
+            </TouchableOpacity>
+          }
           containerStyle={styles.inputContainer}
         />
 

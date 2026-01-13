@@ -13,20 +13,20 @@ import { ipAddress } from '../../IpPublic';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function FormKirimUang({ navigation }: { navigation: any }) {
-    const [jmluang, setJmluang] = useState('');
+    const [jmlUang, setJmlUang] = useState('');
     const [emailPenerima, setEmailPenerima] = useState('');
     const [errorEmail, setErrorEmail] = useState('');
-    const [errorJmluang, setErrorJmluang] = useState('');
+    const [errorJmlUang, setErrorJmlUang] = useState('');
     const [isSuccess, setIsSuccess] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [pesanSukses, setpesanSukses] = useState('');
+    const [pesanSukses, setPesanSukses] = useState('');
 
-    const handleChange = (input: any) => {
+    const handleChange = (input: string) => {
         const cleanedInput = input.replace(/[^\d]/g, '');
-        setJmluang(formatRupiah(cleanedInput));
+        setJmlUang(formatRupiah(cleanedInput));
     };
 
-    const formatRupiah = (angka: any) => {
+    const formatRupiah = (angka: string) => {
         let numberString = angka.replace(/[^\d]/g, '');
         let formatted = numberString.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         return 'Rp ' + formatted;
@@ -35,8 +35,8 @@ export default function FormKirimUang({ navigation }: { navigation: any }) {
     const handleKirimUang = async () => {
         setLoading(true);
         const data = {
-            email_penerima: emailPenerima,
-            jmluang: jmluang.replace('Rp ', '').replace(/\./g, ''),
+            email_penerima: emailPenerima.trim(),
+            jmluang: jmlUang.replace('Rp ', '').replace(/\./g, ''),
         };
         const userToken = await AsyncStorage.getItem('userToken');
 
@@ -55,19 +55,18 @@ export default function FormKirimUang({ navigation }: { navigation: any }) {
             if (!response.ok) {
                 if (result.errors) {
                     setErrorEmail(result.errors.email_penerima || '');
-                    setErrorJmluang(result.errors.jmluang || '');
+                    setErrorJmlUang(result.errors.jmluang || '');
                 } else {
-                    // Handle case where server returns error status code but no validation errors (e.g. 500 or 401)
                     Alert.alert('Gagal', result.pesan || result.message || 'Terjadi kesalahan pada server');
                 }
             } else {
                 setErrorEmail('');
-                setErrorJmluang('');
+                setErrorJmlUang('');
                 if (result.status === false) {
                     Alert.alert('Gagal', result.pesan);
                 } else {
                     setIsSuccess(true);
-                    setpesanSukses(result.pesan);
+                    setPesanSukses(result.pesan);
                 }
             }
         } catch (error) {
@@ -87,7 +86,7 @@ export default function FormKirimUang({ navigation }: { navigation: any }) {
                 />
                 <Appbar.Content titleStyle={{ fontSize: 18 }} title="Kirim Uang" />
                 <Appbar.Action
-                    icon={({ size, color }: any) => <Ionicons name="home" size={size} color={color} /> as any}
+                    icon={({ size, color }: any) => <Ionicons name="home" size={size} color={color} />}
                     onPress={() => navigation.replace('HomePage')}
                 />
             </Appbar.Header>
@@ -100,29 +99,30 @@ export default function FormKirimUang({ navigation }: { navigation: any }) {
                     style={styles.inputText}
                     value={emailPenerima}
                     onChangeText={setEmailPenerima}
+                    autoCapitalize="none"
                 />
                 {errorEmail ? <Text style={styles.errorText}>{errorEmail}</Text> : null}
 
                 <TextInput
                     label="Jumlah Uang"
-                    value={jmluang}
+                    value={jmlUang}
                     onChangeText={handleChange}
                     keyboardType="numeric"
                     style={styles.inputText}
                     right={<TextInput.Icon icon={() => <Ionicons name="cash" size={24} color="#666" />} />}
-                    error={!!errorJmluang}
+                    error={!!errorJmlUang}
                 />
-                {errorJmluang ? (
-                    <Text style={styles.errorText}>{errorJmluang}</Text>
+                {errorJmlUang ? (
+                    <Text style={styles.errorText}>{errorJmlUang}</Text>
                 ) : null}
 
                 <Button
-                    icon={loading ? (() => <ActivityIndicator color="white" animating={true} />) : (({ size, color }: any) => <Ionicons name="send" size={size} color={color} /> as any)}
+                    icon={loading ? (() => <ActivityIndicator color="white" animating={true} />) : (({ size, color }: any) => <Ionicons name="send" size={size} color={color} />)}
                     mode="elevated"
                     onPress={handleKirimUang}
                     style={{
                         marginTop: 20,
-                        backgroundColor: loading ? 'gray' : '#FFA927', // Kode warna disesuaikan dari source
+                        backgroundColor: loading ? 'gray' : '#FFA726',
                     }}
                     labelStyle={{ fontSize: 18, color: 'white' }}
                     disabled={loading}

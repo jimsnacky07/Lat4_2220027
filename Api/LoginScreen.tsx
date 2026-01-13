@@ -12,6 +12,7 @@ const LoginForm = ({ navigation }: { navigation: any }) => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [tokenFcm, setTokenFcm] = useState<string | null>(null);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const fetchTokenFCM = async () => {
     try {
@@ -83,10 +84,19 @@ const LoginForm = ({ navigation }: { navigation: any }) => {
           leftIcon={
             <Icon name="lock-closed" size={24} color="white" />
           }
+          rightIcon={
+            <TouchableOpacity onPress={() => setIsPasswordVisible(!isPasswordVisible)}>
+              <Icon
+                name={isPasswordVisible ? 'eye-off' : 'eye'}
+                size={24}
+                color="white"
+              />
+            </TouchableOpacity>
+          }
           value={password}
           onChangeText={setPassword}
           inputStyle={styles.inputStyle}
-          secureTextEntry
+          secureTextEntry={!isPasswordVisible}
           containerStyle={styles.inputContainer}
         />
 
