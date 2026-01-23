@@ -57,6 +57,9 @@ export default function FormGantiFoto({ navigation }: { navigation: any }) {
       const result = await launchCamera({
         mediaType: 'photo',
         includeBase64: false,
+        maxWidth: 1024,
+        maxHeight: 1024,
+        quality: 0.8,
       });
       if (result.didCancel) {
         setToastPesan('Gambar batal dipilih');
@@ -83,6 +86,9 @@ export default function FormGantiFoto({ navigation }: { navigation: any }) {
       const result = await launchImageLibrary({
         mediaType: 'photo',
         includeBase64: false,
+        maxWidth: 1024,
+        maxHeight: 1024,
+        quality: 0.8,
       });
       if (result.didCancel) {
         setToastPesan('Gambar batal dipilih');
@@ -120,7 +126,6 @@ export default function FormGantiFoto({ navigation }: { navigation: any }) {
           method: 'POST',
           body: formData,
           headers: {
-            'Content-Type': 'multipart/form-data',
             Authorization: `Bearer ${token}`,
           },
         });
