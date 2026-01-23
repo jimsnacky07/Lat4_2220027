@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   },
   amountText: {
     fontWeight: 'bold',
-    color: '#1E88E5',
+    color: '#2575FC',
     fontSize: 16,
     textAlign: 'right',
   },

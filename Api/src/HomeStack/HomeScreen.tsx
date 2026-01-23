@@ -91,7 +91,7 @@ export default function HomeScreen({ navigation }: { navigation: any }) {
   if (loading) {
     return (
       <LinearGradient
-        colors={['#1E88E5', '#04A9F5']}
+        colors={['#2575FC', '#04A9F5']}
         style={styles.loadingContainer}
       >
         <Text style={styles.loadingText}>Loading...</Text>
@@ -103,7 +103,7 @@ export default function HomeScreen({ navigation }: { navigation: any }) {
     <ScrollView style={styles.container}>
       {/* HEADER SALDO */}
       <LinearGradient
-        colors={['#1E88E5', '#04A9F5']}
+        colors={['#2575FC', '#04A9F5']}
         style={styles.headerSaldo}
       >
         <View style={styles.headerContainer}>

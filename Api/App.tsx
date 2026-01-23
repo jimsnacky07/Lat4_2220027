@@ -39,7 +39,7 @@ function MyTabBar({ state, descriptors, navigation }: { state: any, descriptors:
         borderTopWidth: 5,
         // borderTopLeftRadius: 15,
         // borderTopRightRadius: 15,
-        backgroundColor: '#1E88E5',
+        backgroundColor: '#2575FC',
       }}
     >
       {state.routes.map((route: any, index: any) => {

@@ -173,6 +173,7 @@ export default function FormEditKasUangMasuk({ navigation, route }: { navigation
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#2575FC',
   },
   formContainer: {
     padding: 20,
@@ -187,5 +188,6 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: 10,
+    backgroundColor: '#FFA729',
   },
 });

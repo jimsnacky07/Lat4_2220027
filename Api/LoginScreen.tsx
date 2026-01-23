@@ -62,7 +62,7 @@ const LoginForm = ({ navigation }: { navigation: any }) => {
 
   return (
     <LinearGradient
-      colors={['#1E88E5', '#04A9F5']}
+      colors={['#2575FC', '#04A9F5']}
       style={styles.gradientBackground}
     >
       <View style={styles.container}>
